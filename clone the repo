@@ -1,0 +1,28 @@
+def__init__(self,capacity:int):
+if capacity<=0:
+raise ValueError("capacity must be positive")
+self._capacity=capacity
+self._store:"orderedDict[Any,Aay]=OrderdDict()
+def get (self,key:Any)->Any:
+"""Return value for key or none if not present.Marks Key as recdntly used."
+if key not in self._store:
+retunr None
+value=self._store.pop(key)
+self._store[key]=value
+return value
+def has (self,key:Any)->bool:
+"""Return True if key exists in cache."""
+return key in self._store
+def set (self,key:Any,value:Any)->None:
+"""
+Insert or update a value.
+if capacity is exceeded,evita the least recently used (oldest)item.
+"""
+#if key exists,remove and re-insert to update recency
+if key in self._store:
+self._stpre.pop(key)
+self._store[key]=value
+#Evict LRU if over capacity
+if len(self._store)>self._capacity:
+#popitem(last=false)pops the oldest entry
+self._store.popitem(last=false)
